@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário Completo</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
+    .campo { margin-bottom: 15px; display: flex; flex-direction: column; }
+    label { font-weight: bold; margin-bottom: 5px; }
+    .erro { color: red; font-size: 0.9em; margin-top: 3px; }
+    .sucesso { color: green; font-size: 1.1em; font-weight: bold; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <h1>Formulário de Cadastro e Pesquisa</h1>
+
+  <form id="meuFormulario" action="/enviar" method="POST" autocomplete="on">
+    
+    <input type="hidden" id="id_usuario" name="id_usuario" value="12345">
+
+    <div class="campo">
+      <label for="nome">Nome Completo *</label>
+      <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required minlength="3" maxlength="50" aria-required="true" aria-describedby="nome-help">
+      <small id="nome-help">Mínimo de 3 caracteres.</small>
+    </div>
+
+    <div class="campo">
+      <label for="busca">Buscar no site</label>
+      <input type="search" id="busca" name="busca" placeholder="O que você procura?">
+    </div>
+
+    <div class="campo">
+      <label for="email">E-mail *</label>
+      <input type="email" id="email" name="email" placeholder="exemplo@email.com" required aria-required="true">
+    </div>
+
+    <div class="campo">
+      <label for="senha">Senha *</label>
+      <input type="password" id="senha" name="senha" required minlength="6" placeholder="Mínimo 6 caracteres">
+    </div>
+
+    <div class="campo">
+      <label for="telefone">Telefone (DDDX-XXXX)</label>
+      <input type="tel" id="telefone" name="telefone" placeholder="11999999999" pattern="[0-9]{11}">
+    </div>
+
+    <div class="campo">
+      <label for="website">Website / Portfólio</label>
+      <input type="url" id="website" name="website" placeholder="https://seusite.com">
+    </div>
+
+    <div class="campo">
+      <label for="idade">Idade</label>
+      <input type="number" id="idade" name="idade" min="18" max="100" step="1" placeholder="Ex: 25">
+    </div>
+
+    <div class="campo">
+      <label for="satisfacao">Nível de Satisfação (1 a 10)</label>
+      <input type="range" id="satisfacao" name="satisfacao" min="1" max="10" step="1">
+    </div>
+
+    <div class="campo">
+      <label for="data_nascimento">Data de Nascimento</label>
+      <input type="date" id="data_nascimento" name="data_nascimento">
+    </div>
+
+    <div class="campo">
+      <label for="horario">Horário de Contato</label>
+      <input type="time" id="horario" name="horario">
+    </div>
+
+    <div class="campo">
+      <label for="agendamento">Agendamento de Reunião</label>
+      <input type="datetime-local" id="agendamento" name="agendamento">
+    </div>
+
+    <div class="campo">
+      <label for="cor_favorita">Cor Favorita</label>
+      <input type="color" id="cor_favorita" name="cor_favorita" value="#0080ff">
+    </div>
+
+    <div class="campo">
+      <label for="curriculo">Anexar Curricular (PDF)</label>
+      <input type="file" id="curriculo" name="curriculo" accept=".pdf">
+    </div>
+
+    <div class="campo">
+      <label for="estado">Estado Civil</label>
+      <select id="estado" name="estado">
+        <option value="">Selecione...</option>
+        <option value="solteiro">Solteiro(a)</option>
+        <option value="casado">Casado(a)</option>
+      </select>
+    </div>
+
+    <fieldset style="margin-bottom: 15px;">
+      <legend><strong>Preferência de Notificação:</strong></legend>
+      <input type="radio" id="notif_email" name="notificacao" value="email" checked>
+      <label for="notif_email" style="display:inline;">E-mail</label>
+      
+      <input type="radio" id="notif_sms" name="notificacao" value="sms">
+      <label for="notif_sms" style="display:inline;">SMS</label>
+    </fieldset>
+
+    <div class="campo">
+      <label style="display:inline;">
+        <input type="checkbox" id="termos" name="termos" required> Aceito os termos de uso *
+      </label>
+    </div>
+
+    <div class="campo">
+      <label for="codigo_promo">Cupom de Desconto (Readonly)</label>
+      <input type="text" id="codigo_promo" name="codigo_promo" value="BEMVINDO10" readonly>
+    </div>
+
+    <div class="campo">
+      <label for="campo_bloqueado">Campo Desativado (Disabled)</label>
+      <input type="text" id="campo_bloqueado" name="campo_bloqueado" value="Indisponível no momento" disabled>
+    </div>
+
+    <div class="campo">
+      <label for="mensagem">Mensagem / Observações</label>
+      <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva aqui..."></textarea>
+    </div>
+
+    <button type="submit" id="btnEnviar">Enviar Formulário</button>
+  </form>
+
+  <div id="mensagemFeedback" aria-live="polite"></div>
+
+  <script>
+    const form = document.getElementById('meuFormulario');
+    const feedback = document.getElementById('mensagemFeedback');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      feedback.className = '';
+      feedback.textContent = '';
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const termos = document.getElementById('termos').checked;
+
+      if (nome.length < 3) {
+        feedback.className = 'erro';
+        feedback.textContent = 'Erro: O nome precisa ter pelo menos 3 caracteres.';
+        return;
+      }
+
+      if (!email.includes('@')) {
+        feedback.className = 'erro';
+        feedback.textContent = 'Erro: Por favor insira um e-mail válido.';
+        return;
+      }
+
+      if (!termos) {
+        feedback.className = 'erro';
+        feedback.textContent = 'Erro: Você precisa aceitar os termos de uso.';
+        return;
+      }
+
+      feedback.className = 'sucesso';
+      feedback.textContent = 'Formulário validado e enviado com sucesso!';
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
