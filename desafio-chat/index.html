@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Simples</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-aplicativo" aria-label="Aplicativo de mensagens">
+    <aside class="contatos" aria-label="Lista de conversas">
+      <div class="cabecalho-contatos">
+        <div class="foto-perfil-usuario" aria-hidden="true">EU</div>
+        <strong>Mensagens</strong>
+        <button class="botao-icone" type="button" aria-label="Nova conversa">+</button>
+      </div>
+
+      <label class="caixa-busca">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" placeholder="Buscar conversa" aria-label="Buscar conversa">
+      </label>
+
+      <button class="contato ativo" type="button" data-name="Thiago Oliveira" data-status="online">
+        <span class="foto-perfil rosa">TO</span>
+        <span class="informacoes-contato">
+          <strong>Thiago Oliveira</strong>
+          <small>Oi! Tudo bem?</small>
+        </span>
+        <time>10:42</time>
+      </button>
+      <button class="contato" type="button" data-name="Pedro" data-status="visto recentemente">
+        <span class="foto-perfil azul">PE</span>
+        <span class="informacoes-contato">
+          <strong>Pedro</strong>
+          <small>Até mais tarde!</small>
+        </span>
+        <time>Ontem</time>
+      </button>
+      <button class="contato" type="button" data-name="Grupo Projeto" data-status="3 participantes">
+        <span class="foto-perfil verde">GP</span>
+        <span class="informacoes-contato">
+          <strong>Grupo Projeto</strong>
+          <small>Você: combinado.</small>
+        </span>
+        <time>Seg</time>
+      </button>
+    </aside>
+
+    <section class="conversa" aria-label="Conversa atual">
+      <header class="cabecalho-conversa">
+        <div>
+          <h1 id="contact-name">Thiago Oliveira</h1>
+          <p id="contact-status">online</p>
+        </div>
+        <button class="botao-icone" type="button" aria-label="Mais opções">⋮</button>
+      </header>
+
+      <div class="mensagens" id="messages" aria-live="polite">
+        <div class="divisor-data"><span>Hoje</span></div>
+        <div class="mensagem recebida">
+          <p>Oi! Tudo bem?</p>
+          <time>10:40</time>
+        </div>
+        <div class="mensagem enviada">
+          <p>Tudo certo por aqui. E com você?</p>
+          <time>10:41 <span class="marcacao-leitura" aria-label="lida">✓✓</span></time>
+        </div>
+        <div class="mensagem recebida">
+          <p>Também! Podemos conversar sobre o projeto?</p>
+          <time>10:42</time>
+        </div>
+      </div>
+
+      <form class="area-escrita" id="message-form">
+        <button class="botao-anexo" type="button" aria-label="Anexar arquivo">+</button>
+        <label class="campo-mensagem">
+          <span class="leitor-tela">Escreva uma mensagem</span>
+          <input id="message-input" type="text" placeholder="Escreva uma mensagem..." autocomplete="off">
+        </label>
+        <button class="botao-enviar" type="submit" aria-label="Enviar mensagem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9v6.6Z"/></svg>
+        </button>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
