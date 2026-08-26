@@ -57,6 +57,10 @@ function aoSoltar() {
       @inicio-arrasto="emit('arrastar', $event)"
       @fim-arrasto="emit('parar-arrasto')"
     />
+
+    <p v-if="tarefas.length === 0" class="coluna-vazia">
+      Nenhuma tarefa por aqui
+    </p>
   </section>
 </template>
 
@@ -103,5 +107,16 @@ function aoSoltar() {
 .coluna-sobre {
   border-color: var(--teal);
   background: color-mix(in srgb, var(--teal) 6%, #fbfcfc);
+}
+
+.coluna-vazia {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
 }
 </style>
