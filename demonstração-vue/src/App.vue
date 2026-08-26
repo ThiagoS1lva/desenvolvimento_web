@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import KanbanColumn from './components/KanbanColumn.vue'
 import type { Tarefa } from './tipos'
 
-const COLUNAS = [
+const COLUNAS: { id: Tarefa['status']; titulo: string; cor: string }[] = [
   { id: 'a-fazer', titulo: 'A Fazer', cor: 'var(--teal)' },
   { id: 'fazendo', titulo: 'Fazendo', cor: '#e8a33d' },
   { id: 'concluido', titulo: 'Concluído', cor: '#4caf7d' },
@@ -60,6 +60,14 @@ const tarefas = ref<Tarefa[]>([
     etiqueta: 'pessoal',
   },
 ])
+
+// computed: derivam a lista de cada coluna a partir do array central,
+// recalculando sozinhas sempre que o estado das tarefas mudar
+const tarefasPorStatus = computed<Record<Tarefa['status'], Tarefa[]>>(() => ({
+  'a-fazer': tarefas.value.filter((tarefa) => tarefa.status === 'a-fazer'),
+  fazendo: tarefas.value.filter((tarefa) => tarefa.status === 'fazendo'),
+  concluido: tarefas.value.filter((tarefa) => tarefa.status === 'concluido'),
+}))
 </script>
 
 <template>
@@ -75,8 +83,7 @@ const tarefas = ref<Tarefa[]>([
       :key="coluna.id"
       :titulo="coluna.titulo"
       :cor="coluna.cor"
-      :status="coluna.id as Tarefa['status']"
-      :tarefas="tarefas"
+      :tarefas="tarefasPorStatus[coluna.id]"
     />
   </main>
 </template>
