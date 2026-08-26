@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import KanbanColumn from './components/KanbanColumn.vue'
+import TaskForm from './components/TaskForm.vue'
 import type { Tarefa } from './tipos'
 
 const COLUNAS: { id: Tarefa['status']; titulo: string; cor: string }[] = [
@@ -68,6 +69,15 @@ const tarefasPorStatus = computed<Record<Tarefa['status'], Tarefa[]>>(() => ({
   fazendo: tarefas.value.filter((tarefa) => tarefa.status === 'fazendo'),
   concluido: tarefas.value.filter((tarefa) => tarefa.status === 'concluido'),
 }))
+
+function adicionarTarefa(dados: Omit<Tarefa, 'id' | 'criadoEm'>) {
+  const proximoId = Math.max(0, ...tarefas.value.map((tarefa) => tarefa.id)) + 1
+  tarefas.value.push({
+    id: proximoId,
+    criadoEm: new Date().toISOString().slice(0, 10),
+    ...dados,
+  })
+}
 </script>
 
 <template>
@@ -75,6 +85,8 @@ const tarefasPorStatus = computed<Record<Tarefa['status'], Tarefa[]>>(() => ({
     <h1>Kanban</h1>
     <p>Organize suas tarefas arrastando os cards entre as colunas</p>
   </header>
+
+  <TaskForm @adicionar="adicionarTarefa" />
 
   <main class="quadro" aria-label="Quadro de tarefas">
     <!-- v-for + :key: a chave única permite ao Vue reordenar os elementos com eficiência -->
