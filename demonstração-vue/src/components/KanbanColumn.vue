@@ -119,4 +119,10 @@ function aoSoltar() {
   color: var(--muted);
   font-size: 13px;
 }
+
+@media (max-width: 820px) {
+  .coluna {
+    min-height: 140px;
+  }
+}
 </style>

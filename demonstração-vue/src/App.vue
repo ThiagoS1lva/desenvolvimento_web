@@ -163,4 +163,10 @@ function moverTarefa(id: number, destino: Tarefa['status']) {
   border-radius: 12px;
   box-shadow: 0 12px 35px rgba(30, 65, 64, 0.12);
 }
+
+@media (max-width: 820px) {
+  .quadro {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

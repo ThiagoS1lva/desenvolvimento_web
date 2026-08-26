@@ -127,4 +127,20 @@ function enviar() {
 .botao-adicionar:hover {
   background: var(--teal-dark);
 }
+
+@media (max-width: 820px) {
+  .formulario {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .botao-adicionar {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
