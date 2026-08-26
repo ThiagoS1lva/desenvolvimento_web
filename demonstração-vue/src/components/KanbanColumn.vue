@@ -9,7 +9,7 @@ defineProps<{
   tarefas: Tarefa[]
 }>()
 
-const emit = defineEmits<{ excluir: [id: number] }>()
+const emit = defineEmits<{ excluir: [id: number]; atualizar: [id: number, titulo: string] }>()
 </script>
 
 <template>
@@ -25,6 +25,7 @@ const emit = defineEmits<{ excluir: [id: number] }>()
       :key="tarefa.id"
       :tarefa="tarefa"
       @excluir="emit('excluir', tarefa.id)"
+      @atualizar="(titulo) => emit('atualizar', tarefa.id, titulo)"
     />
   </section>
 </template>

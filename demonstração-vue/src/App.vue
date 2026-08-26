@@ -82,6 +82,11 @@ function adicionarTarefa(dados: Omit<Tarefa, 'id' | 'criadoEm'>) {
 function excluirTarefa(id: number) {
   tarefas.value = tarefas.value.filter((tarefa) => tarefa.id !== id)
 }
+
+function atualizarTarefa(id: number, titulo: string) {
+  const tarefa = tarefas.value.find((item) => item.id === id)
+  if (tarefa) tarefa.titulo = titulo
+}
 </script>
 
 <template>
@@ -101,6 +106,7 @@ function excluirTarefa(id: number) {
       :cor="coluna.cor"
       :tarefas="tarefasPorStatus[coluna.id]"
       @excluir="excluirTarefa"
+      @atualizar="atualizarTarefa"
     />
   </main>
 </template>

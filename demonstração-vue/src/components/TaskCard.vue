@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import type { Tarefa } from '../tipos'
 
 const props = defineProps<{ tarefa: Tarefa }>()
-const emit = defineEmits<{ excluir: [] }>()
+const emit = defineEmits<{ excluir: []; atualizar: [titulo: string] }>()
 
 const CORES_ETIQUETA: Record<string, string> = {
   estudo: '#3b82f6',
@@ -19,12 +19,45 @@ const dataFormatada = computed(() =>
     month: 'short',
   }),
 )
+
+// Edição inline: alterna entre o título e um input com v-model
+const editando = ref(false)
+const rascunho = ref('')
+
+function comecarEdicao() {
+  rascunho.value = props.tarefa.titulo
+  editando.value = true
+}
+
+function salvarEdicao() {
+  const valor = rascunho.value.trim()
+  if (valor && valor !== props.tarefa.titulo) {
+    emit('atualizar', valor)
+  }
+  editando.value = false
+}
+
+function cancelarEdicao() {
+  editando.value = false
+}
 </script>
 
 <template>
   <article class="card">
     <div class="card-cabecalho">
-      <h3 class="card-titulo">{{ tarefa.titulo }}</h3>
+      <input
+        v-if="editando"
+        v-model="rascunho"
+        class="card-edicao"
+        type="text"
+        aria-label="Editar título"
+        @keydown.enter.prevent="salvarEdicao"
+        @keydown.esc="cancelarEdicao"
+        @blur="salvarEdicao"
+      />
+      <h3 v-else class="card-titulo" title="Clique para editar" @click="comecarEdicao">
+        {{ tarefa.titulo }}
+      </h3>
       <button class="botao-excluir" type="button" aria-label="Excluir tarefa" @click="emit('excluir')">
         ✕
       </button>
@@ -64,6 +97,26 @@ const dataFormatada = computed(() =>
   margin: 0;
   font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
+}
+
+.card-titulo:hover {
+  color: var(--teal-dark);
+}
+
+.card-edicao {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--teal);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.card-edicao:focus {
+  outline: none;
 }
 
 .botao-excluir {
