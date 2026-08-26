@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import KanbanColumn from './components/KanbanColumn.vue'
+
+const COLUNAS = [
+  { id: 'a-fazer', titulo: 'A Fazer', cor: 'var(--teal)' },
+  { id: 'fazendo', titulo: 'Fazendo', cor: '#e8a33d' },
+  { id: 'concluido', titulo: 'Concluído', cor: '#4caf7d' },
+]
 </script>
 
 <template>
@@ -8,15 +15,13 @@
   </header>
 
   <main class="quadro" aria-label="Quadro de tarefas">
-    <section class="coluna" aria-label="Tarefas a fazer">
-      <h2 class="coluna-titulo">A Fazer</h2>
-    </section>
-    <section class="coluna" aria-label="Tarefas em andamento">
-      <h2 class="coluna-titulo">Fazendo</h2>
-    </section>
-    <section class="coluna" aria-label="Tarefas concluídas">
-      <h2 class="coluna-titulo">Concluído</h2>
-    </section>
+    <!-- v-for + :key: a chave única permite ao Vue reordenar os elementos com eficiência -->
+    <KanbanColumn
+      v-for="coluna in COLUNAS"
+      :key="coluna.id"
+      :titulo="coluna.titulo"
+      :cor="coluna.cor"
+    />
   </main>
 </template>
 
@@ -48,42 +53,5 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 12px 35px rgba(30, 65, 64, 0.12);
-}
-
-.coluna {
-  display: flex;
-  flex-direction: column;
-  min-height: 320px;
-  background: #fbfcfc;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px;
-}
-
-.coluna-titulo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 12px;
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--muted);
-}
-
-.coluna-titulo::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--teal);
-}
-
-.coluna:nth-child(2) .coluna-titulo::before {
-  background: #e8a33d;
-}
-
-.coluna:nth-child(3) .coluna-titulo::before {
-  background: #4caf7d;
 }
 </style>
