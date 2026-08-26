@@ -87,6 +87,24 @@ function atualizarTarefa(id: number, titulo: string) {
   const tarefa = tarefas.value.find((item) => item.id === id)
   if (tarefa) tarefa.titulo = titulo
 }
+
+const arrastandoId = ref<number | null>(null)
+
+function iniciarArrasto(id: number) {
+  arrastandoId.value = id
+}
+
+function finalizarArrasto() {
+  arrastandoId.value = null
+}
+
+function moverTarefa(id: number, destino: Tarefa['status']) {
+  const tarefa = tarefas.value.find((item) => item.id === id)
+  if (tarefa && tarefa.status !== destino) {
+    tarefa.status = destino
+  }
+  arrastandoId.value = null
+}
 </script>
 
 <template>
@@ -104,9 +122,14 @@ function atualizarTarefa(id: number, titulo: string) {
       :key="coluna.id"
       :titulo="coluna.titulo"
       :cor="coluna.cor"
+      :status="coluna.id"
       :tarefas="tarefasPorStatus[coluna.id]"
+      :arrastando-id="arrastandoId"
       @excluir="excluirTarefa"
       @atualizar="atualizarTarefa"
+      @mover="moverTarefa"
+      @arrastar="iniciarArrasto"
+      @parar-arrasto="finalizarArrasto"
     />
   </main>
 </template>

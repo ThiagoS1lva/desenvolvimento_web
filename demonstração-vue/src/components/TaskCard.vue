@@ -2,8 +2,19 @@
 import { computed, ref } from 'vue'
 import type { Tarefa } from '../tipos'
 
-const props = defineProps<{ tarefa: Tarefa }>()
-const emit = defineEmits<{ excluir: []; atualizar: [titulo: string] }>()
+const props = defineProps<{ tarefa: Tarefa; arrastando: boolean }>()
+const emit = defineEmits<{
+  excluir: []
+  atualizar: [titulo: string]
+  'inicio-arrasto': [id: number]
+  'fim-arrasto': []
+}>()
+
+function iniciarArrasto(evento: DragEvent) {
+  evento.dataTransfer?.setData('text/plain', String(props.tarefa.id))
+  if (evento.dataTransfer) evento.dataTransfer.effectAllowed = 'move'
+  emit('inicio-arrasto', props.tarefa.id)
+}
 
 const CORES_ETIQUETA: Record<string, string> = {
   estudo: '#3b82f6',
@@ -43,7 +54,13 @@ function cancelarEdicao() {
 </script>
 
 <template>
-  <article class="card">
+  <article
+    class="card"
+    :class="{ 'card-arrastando': arrastando }"
+    draggable="true"
+    @dragstart="iniciarArrasto"
+    @dragend="emit('fim-arrasto')"
+  >
     <div class="card-cabecalho">
       <input
         v-if="editando"
@@ -84,6 +101,12 @@ function cancelarEdicao() {
   border-radius: 8px;
   padding: 12px;
   box-shadow: 0 2px 6px rgba(30, 65, 64, 0.06);
+  cursor: grab;
+}
+
+.card-arrastando {
+  opacity: 0.4;
+  cursor: grabbing;
 }
 
 .card-cabecalho {
