@@ -1,11 +1,65 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import KanbanColumn from './components/KanbanColumn.vue'
+import type { Tarefa } from './tipos'
 
 const COLUNAS = [
   { id: 'a-fazer', titulo: 'A Fazer', cor: 'var(--teal)' },
   { id: 'fazendo', titulo: 'Fazendo', cor: '#e8a33d' },
   { id: 'concluido', titulo: 'Concluído', cor: '#4caf7d' },
 ]
+
+// ref: o estado reativo das tarefas, a fonte única da verdade
+const tarefas = ref<Tarefa[]>([
+  {
+    id: 1,
+    titulo: 'Estudar ciclo de vida do Vue',
+    descricao: 'Revisar os hooks onMounted, onUpdated e onUnmounted',
+    status: 'a-fazer',
+    criadoEm: '2026-08-24',
+    etiqueta: 'estudo',
+  },
+  {
+    id: 2,
+    titulo: 'Planejar layout responsivo',
+    descricao: 'Esboçar a quebra de colunas para telas pequenas',
+    status: 'a-fazer',
+    criadoEm: '2026-08-25',
+    etiqueta: 'design',
+  },
+  {
+    id: 3,
+    titulo: 'Revisar PR do formulário',
+    descricao: 'Checar validação dos campos antes de aprovar',
+    status: 'fazendo',
+    criadoEm: '2026-08-23',
+    etiqueta: 'trabalho',
+  },
+  {
+    id: 4,
+    titulo: 'Montar apresentação da aula',
+    descricao: 'Slides sobre reatividade e o DOM virtual',
+    status: 'fazendo',
+    criadoEm: '2026-08-22',
+    etiqueta: 'escola',
+  },
+  {
+    id: 5,
+    titulo: 'Finalizar relatório mensal',
+    descricao: '',
+    status: 'concluido',
+    criadoEm: '2026-08-21',
+    etiqueta: 'trabalho',
+  },
+  {
+    id: 6,
+    titulo: 'Organizar playlist de estudos',
+    descricao: '',
+    status: 'concluido',
+    criadoEm: '2026-08-20',
+    etiqueta: 'pessoal',
+  },
+])
 </script>
 
 <template>
@@ -21,6 +75,8 @@ const COLUNAS = [
       :key="coluna.id"
       :titulo="coluna.titulo"
       :cor="coluna.cor"
+      :status="coluna.id as Tarefa['status']"
+      :tarefas="tarefas"
     />
   </main>
 </template>

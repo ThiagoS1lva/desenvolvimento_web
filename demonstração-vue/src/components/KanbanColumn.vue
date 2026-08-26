@@ -1,14 +1,32 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import type { Tarefa } from '../tipos'
+import TaskCard from './TaskCard.vue'
+
 // Recebe os dados da coluna via props, vindos do v-for no App
-defineProps<{
+const props = defineProps<{
   titulo: string
   cor: string
+  status: Tarefa['status']
+  tarefas: Tarefa[]
 }>()
+
+// Filtra apenas as tarefas que pertencem a esta coluna
+const tarefasDaColuna = computed(() =>
+  props.tarefas.filter((tarefa) => tarefa.status === props.status),
+)
 </script>
 
 <template>
   <section class="coluna" :style="{ '--cor-ponto': cor }" :aria-label="`Coluna ${titulo}`">
     <h2 class="coluna-titulo">{{ titulo }}</h2>
+
+    <!-- v-for + :key: a chave única permite ao Vue reordenar os cards com eficiência -->
+    <TaskCard
+      v-for="tarefa in tarefasDaColuna"
+      :key="tarefa.id"
+      :tarefa="tarefa"
+    />
   </section>
 </template>
 
@@ -16,6 +34,7 @@ defineProps<{
 .coluna {
   display: flex;
   flex-direction: column;
+  gap: 10px;
   min-height: 320px;
   background: #fbfcfc;
   border: 1px solid var(--line);
