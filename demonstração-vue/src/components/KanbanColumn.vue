@@ -8,6 +8,8 @@ defineProps<{
   cor: string
   tarefas: Tarefa[]
 }>()
+
+const emit = defineEmits<{ excluir: [id: number] }>()
 </script>
 
 <template>
@@ -22,6 +24,7 @@ defineProps<{
       v-for="tarefa in tarefas"
       :key="tarefa.id"
       :tarefa="tarefa"
+      @excluir="emit('excluir', tarefa.id)"
     />
   </section>
 </template>

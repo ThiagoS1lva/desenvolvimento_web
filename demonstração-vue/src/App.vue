@@ -78,6 +78,10 @@ function adicionarTarefa(dados: Omit<Tarefa, 'id' | 'criadoEm'>) {
     ...dados,
   })
 }
+
+function excluirTarefa(id: number) {
+  tarefas.value = tarefas.value.filter((tarefa) => tarefa.id !== id)
+}
 </script>
 
 <template>
@@ -96,6 +100,7 @@ function adicionarTarefa(dados: Omit<Tarefa, 'id' | 'criadoEm'>) {
       :titulo="coluna.titulo"
       :cor="coluna.cor"
       :tarefas="tarefasPorStatus[coluna.id]"
+      @excluir="excluirTarefa"
     />
   </main>
 </template>
